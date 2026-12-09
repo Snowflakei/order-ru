@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders Website | M-ayyub</title>
+    <link rel="stylesheet" href="./css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="header-nav">
+                <div class="header-nav-left">
+                    <a href="./index.html"><img src="./images/site-logo.png" alt="site-logo"></a>
+                    <ul class="header-nav-list">
+                        <li class="header-nav-item">Заказы</li>
+                        <li class="header-nav-item">Архив</li>
+                        <li class="header-nav-item">Пользователи</li>
+                    </ul>
+                    <div class="header-nav-left-buttons">
+                        <button type="button" class="header-btn" id="openCreateModalBtn">+ Новый заказ</button>
+                        <button type="button" class="header-btn" id="exportCsvBtn">Экспорт</button>
+                    </div>
+                </div>
+                <div class="header-login">
+                    <div class="header-login-info">
+                        <p class="login-name">Имя Фамилия</p>
+                        <a href="#"><i class="fa-regular fa-circle-user"></i></a>
+                    </div>
+                    <button type="button" class="header-login-exit"><i class="fa-solid fa-arrow-right-from-bracket"></i></button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="jobs">
+        <div class="container">
+            <div class="jobs-content">
+                <table class="jobs-table">
+                    <thead>
+                        <tr>
+                            <th class="col-menu"></th>
+                            <th class="col-num">№ <a href="#"><i class="fa-solid fa-arrows-up-down"></i></a></th>
+                            <th class="col-date">Дата монтажа <a href="#"><i class="fa-solid fa-arrows-up-down"></i></a><br>ТРЦ <a href="#"><i class="fa-solid fa-arrows-up-down"></i></a></th>
+                            <th class="col-work">Вид работ <a href="#"><i class="fa-solid fa-arrows-up-down"></i></a></th>
+                            <th class="col-imp">Важность <a href="#"><i class="fa-solid fa-arrows-up-down"></i></a></th>
+                            <th class="col-brand">Бренд <a href="#"><i class="fa-solid fa-arrows-up-down"></i></a></th>
+                            <th class="col-print">Где печать <a href="#"><i class="fa-solid fa-arrows-up-down"></i></a></th>
+                            <th class="col-photo">Фото <a href="#"><i class="fa-solid fa-arrows-up-down"></i></a></th>
+                            <th class="col-manager">Менеджер <a href="#"><i class="fa-solid fa-arrows-up-down"></i></a></th>
+                            <th class="col-worker">Монтажник <a href="#"><i class="fa-solid fa-arrows-up-down"></i></a></th>
+                            <th class="col-price">Стоимость <a href="#"><i class="fa-solid fa-arrows-up-down"></i></a></th>
+                            <th class="col-status">Статус <a href="#"><i class="fa-solid fa-arrows-up-down"></i></a></th>
+                            <th class="col-comment">Комментарий <a href="#"><i class="fa-solid fa-arrows-up-down"></i></a></th>
+                        </tr>
+                    </thead>
+                    <tbody class="jobs-tbody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <div class="action-menu">
+        <button type="button" class="action-menu-edit-btn"><i class="fa-solid fa-pen"></i> Редактировать</button>
+        <button type="button" class="action-menu-remove-btn"><i class="fa-solid fa-trash-can"></i> Удалить</button>
+    </div>
+    <section class="modal-menu">
+        <div class="modal-menu-content">
+            <div class="modal-menu-header">
+                <h2 class="modal-menu-title">Новый заказ</h2>
+            </div>
+            <form action="#" class="modal-menu-form">
+                <div class="modal-menu-form-cols">
+                    <div class="modal-menu-form-left">
+                        <div class="modal-menu-form-block">
+                            <h3>Дата монтажа</h3>
+                            <input type="date" name="date_install" class="modal-menu-input-date" required>
+                        </div>
+
+                        <div class="modal-menu-form-block">
+                            <h3>ТРЦ</h3>
+                            <input type="text" name="trs_name" placeholder="Название ТРЦ" required>
+                        </div>
+
+                        <div class="modal-menu-form-block">
+                            <h3>Где печать</h3>
+                            <input type="text" name="print_place" placeholder="Где печать" required>
+                        </div>
+                    </div>
+
+                    <div class="modal-menu-form-right">
+                        <div class="modal-menu-form-block">
+                            <h3>Монтажник</h3>
+                            <select name="woker_name" required>
+                                <option value="">Выберите монтажника</option>
+                                <option value="Морозов Роман Викторович">Морозов Роман Викторович</option>
+                            </select>
+                        </div>
+
+                        <div class="modal-menu-form-block">
+                            <h3>Вид работ</h3>
+                            <textarea name="job_type" placeholder="Что требуется сделать" required></textarea>
+                        </div>
+
+                        <div class="modal-menu-form-block">
+                            <h3>Бренд</h3>
+                            <input type="text" name="brand" placeholder="Название бренда" required>
+                        </div>
+
+                        <div class="modal-menu-form-block">
+                            <h3>Фотопривязка</h3>
+                            <input type="text" name="image" placeholder="Ссылка на фото">
+                        </div>
+
+                        <div class="modal-menu-form-row">
+                            <div class="modal-menu-form-block">
+                                <h3>Стоимость</h3>
+                                <input type="number" name="price" placeholder="Руб." required>
+                            </div>
+                            <div class="modal-menu-form-block">
+                                <h3>Стоимость адм.</h3>
+                                <input type="number" name="admin_price" placeholder="Руб.">
+                            </div>
+                        </div>
+
+                        <div class="modal-menu-form-block">
+                            <h3>Важность</h3>
+                            <label>
+                                <input type="radio" name="importance" value="high" required>
+                                ВЫСОКАЯ в течении 24 часов
+                            </label>
+                            <label>
+                                <input type="radio" name="importance" value="medium">
+                                ТЕКУЩАЯ в течении 48 часов
+                            </label>
+                            <label>
+                                <input type="radio" name="importance" value="low">
+                                НИЗКАЯ в течении 52 часов
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-menu-buttons">
+                    <button type="button" class="modal-menu-cancel-btn">Отмена</button>
+                    <button type="submit" class="modal-menu-submit-btn">Добавить</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <script src="./js/main.js"></script>
+</body>
+</html>
